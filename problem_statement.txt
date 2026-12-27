@@ -1,0 +1,51 @@
+PROBLEM STATEMENT — CIVICFLOW AI
+Tagline: Report. Understand. Prioritize. Act.
+Team: HYPER HACKERS | HackSprint 3.0 (2027) | Track: AI Agents + Smart Cities + Social Impact
+
+THE PROBLEM
+Cities receive thousands of citizen complaints about potholes, leaking water mains, broken streetlights, overflowing waste, clogged drains, and safety hazards. Yet from the moment a resident spots a hazard to the moment a crew fixes it, most civic reporting systems stall in slow, disconnected, manual queues.
+
+Urgent safety risks wait behind routine tickets, crews risk redundant dispatch on the same problem, chronic neighborhood hotspots go unnoticed, and residents lose trust because they never see what happened after submitting a report.
+
+WHY EXISTING SYSTEMS FALL SHORT
+1. Unstructured Inputs
+Complaints arrive as casual text, raw photos, and vague landmarks ("near the bakery" or "by the bus stop"). Staff manually inspect every photo, classify the issue, verify location, and rewrite tickets before departments can act.
+
+2. Unlinked Duplicate Complaints
+When a major pothole or outage hits a busy road, multiple citizens report it within hours. Conventional portals either triage duplicates repeatedly—wasting crew capacity—or delete them, losing evidence of how many residents are affected.
+
+3. First-In, First-Out Instead of Risk Priority
+Most portals sort by timestamp rather than public risk. Officials lack a transparent, repeatable way to weigh safety impact, severity, affected population, infrastructure importance, unresolved age, and photo clarity.
+
+4. No Spatial Hotspot Intelligence
+Reports sit as isolated rows instead of geographic clusters. Cities miss recurring leak corridors, repeat road-damage zones, and drainage choke points until minor defects escalate into costly emergencies.
+
+5. Opaque Routing & Accountability Gaps
+Issues still must be matched to departments and crews, converted into work orders, and communicated back to citizens. Without a clear status timeline and immutable audit log separating AI advice from human decisions, citizens face silence and reporting fatigue.
+
+6. Unsafe AI Shortcuts in Public Governance
+Black-box automation is unacceptable in civic operations. AI must never independently verify complaints, delete citizen reports, authorize spending, or dispatch emergency crews—yet many prototypes skip human oversight, role-based access control, and privacy isolation.
+
+WHO IS AFFECTED
+- Citizens & commuters exposed to unaddressed road, lighting, sanitation, and water hazards.
+- Municipal officers overwhelmed by manual triage, duplicate checks, and department handoffs.
+- Maintenance crews lacking structured evidence, exact coordinates, and clear instructions.
+- City planners needing spatial trends rather than scattered spreadsheets.
+
+CORE CHALLENGE
+How can we transform scattered, unstructured citizen complaints into deduplicated, geographically clustered, transparently prioritized, and work-order-ready civic intelligence—without losing original reports, exposing personal contact data, or bypassing human authority?
+
+OUR SOLUTION — CIVICFLOW AI
+CIVICFLOW AI addresses this with an end-to-end platform powered by seven specialized, server-side Gemini AI agents with human-in-the-loop governance:
+- Vision & Classification Agents convert photos and text into structured categories and missing-detail alerts.
+- Duplicate Detection & Geo Intelligence Agents link similar nearby reports and flag hotspots while preserving every original complaint.
+- Priority Intelligence Agent delivers an explainable 0–100 weighted risk score (safety, severity, affected citizens, asset importance, age, and evidence confidence).
+- Action Planner & Civic Intelligence Agents recommend departments, draft work orders, and answer operational queries strictly from authorized database records.
+- Human Authorities approve classifications, duplicate groups, crew assignments, work orders, and closures with immutable audit logs and citizen feedback timelines.
+
+Built on React, TypeScript, Express, Cloud Firestore (role-based security rules), keyless OpenStreetMap/Leaflet maps (high-accuracy GPS + live address auto-tracking), and server-side Gemini orchestration.
+
+ALIGNMENT WITH SELECTION CRITERIA
+- Social Impact: Faster triage of public safety hazards and transparent tracking that rebuilds citizen trust.
+- Technical Innovation: Collaborative 7-agent structured pipeline with graceful failure recovery (no report is discarded if AI fails).
+- Feasibility & Responsibility: Free-tier-first stack, zero exposed API keys, strict PII isolation, clearly labelled fictional demo mode, and mandatory human sign-off on operational decisions.

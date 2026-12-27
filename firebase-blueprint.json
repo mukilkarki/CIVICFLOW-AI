@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered user profile with strict role protection and PII isolation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["citizen", "authority", "administrator"] },
+        "departmentId": { "type": "string", "maxLength": 80 },
+        "notifyStatusUpdates": { "type": "boolean" },
+        "notifyNearbyAlerts": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "notifyStatusUpdates", "notifyNearbyAlerts", "createdAt", "updatedAt"]
+    },
+    "CitizenReport": {
+      "title": "CitizenReport",
+      "description": "An individual civic complaint submitted by a citizen.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "isAnonymous": { "type": "boolean" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "road_damage",
+            "garbage_overflow",
+            "water_leakage",
+            "broken_streetlights",
+            "drainage_problems",
+            "public_safety_hazards",
+            "infrastructure_damage",
+            "other"
+          ]
+        },
+        "imageUrls": { "type": "array", "description": "Up to 3 validated evidence image URLs or compressed thumbnails." },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "address": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "priority": { "type": "string", "enum": ["unassigned", "low", "medium", "high", "critical"] },
+        "priorityScore": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "ai_processing", "human_review", "assigned", "in_progress", "resolved", "rejected"]
+        },
+        "aiStatus": { "type": "string", "enum": ["pending", "completed", "failed", "manual_review"] },
+        "aiSummary": { "type": "string", "maxLength": 1200 },
+        "confidenceScore": { "type": "number" },
+        "incidentId": { "type": "string", "maxLength": 64 },
+        "assignedDepartment": { "type": "string", "maxLength": 100 },
+        "feedbackRating": { "type": "number" },
+        "feedbackComment": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reportId",
+        "userId",
+        "isAnonymous",
+        "title",
+        "description",
+        "category",
+        "imageUrls",
+        "latitude",
+        "longitude",
+        "address",
+        "priority",
+        "priorityScore",
+        "status",
+        "aiStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReportPrivateContact": {
+      "title": "ReportPrivateContact",
+      "description": "Isolated PII contact details linked to a citizen report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Public-safe aggregated civic infrastructure incident managed by authorities.",
+      "type": "object",
+      "properties": {
+        "incidentId": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 1200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "priorityScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "ai_processing", "human_review", "assigned", "in_progress", "resolved", "rejected"] },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "areaName": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "reportCount": { "type": "number" },
+        "assignedDepartment": { "type": "string", "maxLength": 100 },
+        "assignedTeam": { "type": "string", "maxLength": 100 },
+        "aiRecommendedDepartment": { "type": "string", "maxLength": 100 },
+        "suggestedAction": { "type": "string", "maxLength": 600 },
+        "isPublicSafe": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["incidentId", "title", "category", "priority", "priorityScore", "status", "latitude", "longitude", "reportCount", "isPublicSafe", "createdAt", "updatedAt"]
+    },
+    "DuplicateGroup": {
+      "title": "DuplicateGroup",
+      "description": "AI-proposed cluster of potentially duplicate reports requiring authority review.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "primaryReportId": { "type": "string", "maxLength": 64 },
+        "relatedReportIds": { "type": "array" },
+        "category": { "type": "string", "maxLength": 60 },
+        "similarityConfidence": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "primaryReportId", "relatedReportIds", "category", "similarityConfidence", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AgentAnalysis": {
+      "title": "AgentAnalysis",
+      "description": "Structured execution record for a specialized CIVICFLOW AI agent.",
+      "type": "object",
+      "properties": {
+        "analysisId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reportId": { "type": "string", "maxLength": 64 },
+        "agentName": {
+          "type": "string",
+          "enum": [
+            "vision_agent",
+            "classification_agent",
+            "duplicate_agent",
+            "geo_agent",
+            "priority_agent",
+            "action_planner_agent",
+            "civic_intelligence_agent"
+          ]
+        },
+        "status": { "type": "string", "enum": ["pending", "running", "completed", "failed", "skipped"] },
+        "confidence": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "errorMessage": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["analysisId", "reportId", "agentName", "status", "confidence", "summary", "createdAt", "updatedAt"]
+    },
+    "WorkOrder": {
+      "title": "WorkOrder",
+      "description": "Operational municipal maintenance work order approved by human authorities.",
+      "type": "object",
+      "properties": {
+        "workOrderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "incidentId": { "type": "string", "maxLength": 64 },
+        "departmentId": { "type": "string", "maxLength": 80 },
+        "teamId": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "instructions": { "type": "string", "maxLength": 1500 },
+        "urgency": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["open", "dispatched", "in_progress", "completed", "cancelled"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workOrderId", "incidentId", "departmentId", "title", "urgency", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "NotificationRecord": {
+      "title": "NotificationRecord",
+      "description": "User-scoped notification message.",
+      "type": "object",
+      "properties": {
+        "notificationId": { "type": "string", "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "message": { "type": "string", "maxLength": 400 },
+        "reportId": { "type": "string", "maxLength": 64 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notificationId", "userId", "title", "message", "read", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable operational audit trail entry for authority and admin actions.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string", "maxLength": 80 },
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 180 },
+        "actorRole": { "type": "string", "enum": ["authority", "administrator"] },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 80 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["logId", "actorUid", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "ResolutionEvidence": {
+      "title": "ResolutionEvidence",
+      "description": "Follow-up or resolution verification evidence attached to a report or incident.",
+      "type": "object",
+      "properties": {
+        "evidenceId": { "type": "string", "maxLength": 80 },
+        "reportId": { "type": "string", "maxLength": 64 },
+        "uploadedBy": { "type": "string", "maxLength": 128 },
+        "note": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "role": { "type": "string", "enum": ["citizen", "authority", "administrator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["evidenceId", "reportId", "uploadedBy", "note", "role", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Municipal department directory record.",
+      "type": "object",
+      "properties": {
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 32 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["departmentId", "name", "code", "active"]
+    },
+    "MaintenanceTeam": {
+      "title": "MaintenanceTeam",
+      "description": "Field maintenance crew record.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["teamId", "name", "departmentId", "active"]
+    },
+    "GeographicHotspot": {
+      "title": "GeographicHotspot",
+      "description": "Aggregated recurring infrastructure hotspot zone.",
+      "type": "object",
+      "properties": {
+        "hotspotId": { "type": "string", "maxLength": 64 },
+        "areaName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 60 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radiusMeters": { "type": "number" },
+        "incidentCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hotspotId", "areaName", "category", "latitude", "longitude", "radiusMeters", "incidentCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles with strict owner/admin isolation." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Admin role membership marker." },
+    "/authorities/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Verified municipal authority membership marker." },
+    "/citizen_reports/{reportId}": { "schema": { "$ref": "#/entities/CitizenReport" }, "description": "Individual citizen reports scoped by ownership or authority role." },
+    "/citizen_reports/{reportId}/private/{docId}": { "schema": { "$ref": "#/entities/ReportPrivateContact" }, "description": "Isolated optional contact PII." },
+    "/incidents/{incidentId}": { "schema": { "$ref": "#/entities/Incident" }, "description": "Public-safe aggregated civic incidents." },
+    "/duplicate_groups/{groupId}": { "schema": { "$ref": "#/entities/DuplicateGroup" }, "description": "AI duplicate group suggestions for authority review." },
+    "/agent_analyses/{analysisId}": { "schema": { "$ref": "#/entities/AgentAnalysis" }, "description": "AI agent execution logs." },
+    "/departments/{departmentId}": { "schema": { "$ref": "#/entities/Department" }, "description": "Municipal departments." },
+    "/maintenance_teams/{teamId}": { "schema": { "$ref": "#/entities/MaintenanceTeam" }, "description": "Field maintenance teams." },
+    "/work_orders/{workOrderId}": { "schema": { "$ref": "#/entities/WorkOrder" }, "description": "Maintenance work orders." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationRecord" }, "description": "User-scoped notifications." },
+    "/resolution_evidence/{evidenceId}": { "schema": { "$ref": "#/entities/ResolutionEvidence" }, "description": "Follow-up and resolution evidence." },
+    "/audit_logs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Immutable operational audit logs." },
+    "/geographic_hotspots/{hotspotId}": { "schema": { "$ref": "#/entities/GeographicHotspot" }, "description": "Detected geographic hotspots." }
+  }
+}

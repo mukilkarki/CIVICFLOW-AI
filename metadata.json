@@ -1,0 +1,6 @@
+{
+  "name": "CIVICFLOW AI",
+  "description": "An AI-powered civic intelligence platform by HYPER HACKERS that transforms scattered citizen reports into verified, prioritized, and actionable smart-city infrastructure insights through collaborative AI agents.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
